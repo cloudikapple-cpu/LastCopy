@@ -1,0 +1,28 @@
+name: Feedback / Отзыв
+description: Suggest a workflow or describe a problem. Предложите сценарий или опишите проблему.
+body:
+  - type: markdown
+    attributes:
+      value: "Public report. Use fictional names and paths. Не прикладывайте личные файлы или отчёты CSV."
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Платформа
+      options:
+        - macOS
+        - Windows
+        - Both / Обе
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to do? / Что хотите сделать?
+      placeholder: Compare a photo archive and Downloads. Сравнить фотоархив и Загрузки.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Expected result and what happened / Что ожидали и что получилось
+      description: Include your app version if relevant. Укажите версию программы, если это важно.

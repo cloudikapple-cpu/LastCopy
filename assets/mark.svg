@@ -1,0 +1,8 @@
+<svg viewBox="0 0 96 96" width="512" height="512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LastCopy">
+<defs><linearGradient id="ocean" x1="0.22" y1="0" x2="0.8" y2="1"><stop stop-color="#299aff"/><stop offset="1" stop-color="#0053d9"/></linearGradient></defs>
+<rect x="2" y="2" width="92" height="92" rx="23" fill="url(#ocean)"/>
+<g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#bfe4ff" d="M66 26H44Q34 26 34 36V52Q34 62 44 62H64"/>
+<path stroke="#fff" d="M21 39V61Q21 75 35 75H57"/>
+<path stroke="#fff" d="M48 44L56 52L76 32"/>
+</g></svg>

@@ -1,0 +1,59 @@
+name: Check Windows download
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: Expected SHA-256 of the public x64 installer
+        required: true
+        type: string
+permissions: {}
+jobs:
+  verify:
+    if: github.actor == github.repository_owner
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify the public download, installation, launch and uninstall
+        shell: pwsh
+        env:
+          EXPECTED: ${{ inputs.sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:EXPECTED -notmatch '^[a-fA-F0-9]{64}$') { throw 'Expected a SHA-256 digest' }
+          $exe = Join-Path $env:RUNNER_TEMP 'LastCopy-setup.exe'
+          Invoke-WebRequest 'https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-Windows-x64-Setup.exe' -OutFile $exe
+          if ((Get-FileHash $exe -Algorithm SHA256).Hash -ne $env:EXPECTED) { throw 'Hash mismatch' }
+          $setup = Start-Process $exe -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode) { throw "Setup failed $($setup.ExitCode)" }
+          $registry = 'HKCU:\Software\Classes\*\shell\LastCopy.FindCopies\command'
+          $command = (Get-Item -LiteralPath $registry).GetValue('')
+          if ($command -notmatch '^"([^"]+\.exe)" --find-copies "%1"$') { throw 'Explorer command missing' }
+          $program = $Matches[1]
+          $dir = Split-Path $program
+          if (!(Test-Path -LiteralPath $program)) { throw 'Installed app missing' }
+          if (!(Test-Path -LiteralPath (Join-Path $dir 'WebView2Loader.dll'))) { throw 'WebView2 loader missing' }
+          Write-Host "Installed $((Get-Item $program).VersionInfo.ProductVersion)"
+          $proc = Start-Process -FilePath $program -PassThru
+          try {
+            for ($i=0; $i -lt 30; $i++) {
+              Start-Sleep 1
+              $proc.Refresh()
+              if ($proc.HasExited) { throw "Application exited early $($proc.ExitCode)" }
+              if ($proc.MainWindowHandle -ne 0 -and $proc.MainWindowTitle -like '*LastCopy*') { break }
+            }
+            if ($proc.MainWindowHandle -eq 0 -or !$proc.Responding) { throw 'No responsive application window' }
+            Start-Sleep 3
+            $proc.Refresh()
+            if ($proc.HasExited) { throw 'Window closed unexpectedly' }
+            if (!(Get-CimInstance Win32_Process -Filter "ParentProcessId = $($proc.Id) AND Name = 'msedgewebview2.exe'")) { throw 'No WebView2 process' }
+            Write-Host 'LastCopy window and WebView2 are running'
+          } finally {
+            if (!$proc.HasExited) {
+              $null=$proc.CloseMainWindow()
+              if (!$proc.WaitForExit(8000)) { Stop-Process -Id $proc.Id }
+            }
+          }
+          $uninstall = Join-Path $dir 'uninstall.exe'
+          $result = Start-Process -FilePath $uninstall -ArgumentList '/S' -Wait -PassThru
+          if ($result.ExitCode -or (Test-Path -LiteralPath $program) -or (Test-Path -LiteralPath $registry)) { throw 'Uninstall check failed' }
+          Write-Host 'Uninstalled. Explorer entry removed.'

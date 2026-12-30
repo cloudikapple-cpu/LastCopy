@@ -1,25 +1,36 @@
 <!doctype html>
 <html lang="ru">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LastCopy — Поиск дубликатов файлов на Mac и Windows</title>
-<meta name="description" content="Найдите одинаковые файлы в разных папках. Защитите свой архив и проверьте пути перед переносом копий в Корзину.">
-<meta property="og:title" content="LastCopy — Поиск дубликатов файлов на Mac и Windows">
-<meta property="og:description" content="Найдите одинаковые файлы в разных папках. Защитите свой архив и проверьте пути перед переносом копий в Корзину.">
-<meta property="og:image" content="https://cloudikapple-cpu.github.io/LastCopy/assets/social.png">
+<title>LastCopy — бесплатный поиск дубликатов для Windows и Mac</title>
+<meta name="description" content="Найдите одинаковые файлы даже с разными именами. Защитите архив и выберите, какие копии оставить. Бесплатно, без регистрации и загрузки файлов в облако.">
+<link rel="canonical" href="https://cloudikapple-cpu.github.io/LastCopy/ru.html">
+<meta property="og:title" content="LastCopy — бесплатный поиск дубликатов для Windows и Mac">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Найдите одинаковые файлы даже с разными именами. Защитите архив и выберите, какие копии оставить. Бесплатно, без регистрации и загрузки файлов в облако.">
+<meta property="og:image" content="https://cloudikapple-cpu.github.io/LastCopy/assets/social-ru.png">
 <meta property="og:url" content="https://cloudikapple-cpu.github.io/LastCopy/ru.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cloudikapple-cpu.github.io/LastCopy/">
 <link rel="alternate" hreflang="ru" href="https://cloudikapple-cpu.github.io/LastCopy/ru.html">
+<link rel="alternate" hreflang="x-default" href="https://cloudikapple-cpu.github.io/LastCopy/">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="page.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LastCopy", "operatingSystem": ["Windows 11 x64", "macOS 12.3+"], "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.0.0", "inLanguage": ["en", "ru"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://cloudikapple-cpu.github.io/LastCopy/ru.html", "image": "https://cloudikapple-cpu.github.io/LastCopy/assets/mark.svg", "downloadUrl": ["https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-Windows-x64-Setup.exe", "https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-macOS-Universal.zip"], "description": "Найдите одинаковые файлы даже с разными именами. Защитите архив и выберите, какие копии оставить. Бесплатно, без регистрации и загрузки файлов в облако."}</script>
+</head>
+<body>
 <header><a class="brand" href="./ru.html"><img width="34" height="34" src="assets/mark.svg" alt="">LastCopy</a>
-<nav><a href="index.html">English</a><a href="https://github.com/cloudikapple-cpu/LastCopy">GitHub ↗</a></nav></header>
+<nav><a href="index.html" lang="en">English</a><a href="https://github.com/cloudikapple-cpu/LastCopy" class="star" aria-label="Звезда на GitHub"><span aria-hidden="true">☆</span> GitHub</a></nav></header>
 <main>
 <section class="hero">
-<div><small>Закрытая бета · 0.8.0</small>
+<div>
 <h1>Какую копию<br>оставить?</h1>
-<p>Найдите одинаковые файлы в разных папках. Защитите свой архив и проверьте пути перед переносом копий в Корзину.</p>
-<div class="actions"><a class="primary" href="#try">Попробовать на примере</a><a href="https://github.com/cloudikapple-cpu/LastCopy/issues/new/choose">Оставить отзыв ↗</a></div>
+<p>Найдите дубликаты в разных папках, даже если имена отличаются. Защитите архив и проверьте список перед переносом в Корзину.</p>
+<p class="free">Бесплатно для Windows и Mac. Без аккаунта и подписки.</p>
+<div class="actions" id="download"><a class="primary" href="https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-Windows-x64-Setup.exe"><span aria-hidden="true">↓</span> Windows x64</a><a class="primary" href="https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-macOS-Universal.zip"><span aria-hidden="true">↓</span> macOS</a></div>
+<p class="build">Бесплатная бета 1.0.0 · Windows 11 x64 или macOS 12.3+ (Intel и Apple Silicon). <a href="#install">Установка и предупреждения ОС</a></p>
+<a class="try" href="#try">Попробовать без скачивания ↓</a>
 </div>
 <img class="hero-art" src="assets/folder.png" alt="">
 </section>
@@ -28,17 +39,25 @@
 <p>Содержимое файлов совпадает. Выберите, какую копию оставить. В этом примере все пути вымышлены.</p>
 <fieldset>
 <legend>Оставить одну копию</legend>
-<label><input type="radio" name="keep" checked><span><strong>Alps.mp4</strong><span>Семейный архив · 2.4 GB</span></span><b class="yes">Останется</b><b class="no">В Корзину</b></label><label><input type="radio" name="keep" ><span><strong>IMG_3412.mp4</strong><span>Загрузки · 2.4 GB</span></span><b class="yes">Останется</b><b class="no">В Корзину</b></label></fieldset>
+<label><input type="radio" name="keep" checked><span><strong>Alps.mp4</strong><span>Семейный архив · 2,4 ГиБ</span></span><b class="yes">Останется</b><b class="no">В Корзину</b></label><label><input type="radio" name="keep" ><span><strong>IMG_3412.mp4</strong><span>Загрузки · 2,4 ГиБ</span></span><b class="yes">Останется</b><b class="no">В Корзину</b></label></fieldset>
 <p class="hint">Проверка выполняется на компьютере. Регистрация и отправка файлов не нужны.</p>
 </section>
-<section class="steps"><h2>Перед очисткой</h2>
-<div><strong>Защитите папку</strong><p>Файлы в ней участвуют в проверке. LastCopy не даст отправить их в Корзину.</p></div>
-<div><strong>Сверьте список</strong><p>Сравните файлы рядом, задайте тип и размер, проверьте пути сохраняемых копий.</p></div>
-<div><strong>Отмените перенос</strong><p>Верните файл или всю группу, пока файлы в Корзине и их исходные пути свободны.</p></div>
+<section class="steps"><h2>Сохраните файлы в архиве</h2>
+<p>У этих видео разные имена, но содержимое совпадает побайтово. Первое находится в защищённой папке и останется на месте.</p>
+<img class="shot" loading="lazy" src="assets/review-ru.png" width="1100" height="800" alt="Пример с защищённым видео и отмеченной копией в Загрузках">
+<div><strong>Проверяйте локально</strong><p>Выберите несколько папок или один файл-образец. Перед переносом LastCopy повторно сверит содержимое.</p></div>
+<div><strong>Сравнивайте похожие фото</strong><p>Посмотрите снимки разного размера и качества рядом. Похожие фото не попадают в массовый выбор точных копий.</p></div>
+<div><strong>Отменяйте перенос</strong><p>Верните файлы, пока они в системной Корзине и их исходные пути свободны.</p></div>
 </section>
-<section class="availability"><h2>Статус выпуска</h2>
-<p>Сборка проверена на Mac с Apple Silicon. Испытания на Windows x64 ещё впереди. Интерфейс на русском языке. Публичного установщика пока нет.</p>
-<a href="https://github.com/cloudikapple-cpu/LastCopy/releases">Следить за выпусками ↗</a>
+<section class="availability" id="install"><h2>Как установить LastCopy</h2>
+<p>Все функции бесплатны. Срока действия и платных тарифов нет. При первом запуске выберите русский или английский язык.</p>
+<p><strong>Windows 11 x64.</strong> Скачайте <a href="https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-Windows-x64-Setup.exe">установщик Windows</a> и запустите его. Для работы нужен Microsoft Edge WebView2. Установщик без сертификата издателя, поэтому Windows может показать предупреждение.</p>
+<p><strong>macOS 12.3+.</strong> Распакуйте <a href="https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-macOS-Universal.zip">универсальный архив Mac</a> и перенесите LastCopy в «Программы». У сборки нет подписи Developer ID и нотариализации Apple. macOS может заблокировать первый запуск. <a href="https://support.apple.com/ru-ru/102445">Инструкция Apple ↗</a></p>
+<p>Проверьте имя файла и SHA-256 на <a href="https://github.com/cloudikapple-cpu/LastCopy/releases/tag/v1.0.0">странице выпуска</a>. Начните с тестовой папки и сохраните резервную копию.</p>
+</section>
+<section class="support"><h2>LastCopy пригодился?</h2>
+<p>Звезда на GitHub поможет другим найти проект. В отзывах используйте вымышленные пути и имена файлов.</p>
+<div class="actions"><a class="primary" href="https://github.com/cloudikapple-cpu/LastCopy">☆ Звезда на GitHub</a><a href="https://github.com/cloudikapple-cpu/LastCopy/issues/new/choose">Оставить отзыв ↗</a></div>
 </section></main>
-<footer>LastCopy 0.8.0<a href="https://github.com/cloudikapple-cpu/LastCopy/blob/main/BENCHMARKS.md">Замеры скорости ↗</a></footer>
-</html>
+<footer>LastCopy 1.0.0<a href="https://github.com/cloudikapple-cpu/LastCopy/blob/main/BENCHMARKS.md">Замеры скорости ↗</a></footer>
+</body></html>

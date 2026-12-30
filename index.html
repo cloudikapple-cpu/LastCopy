@@ -1,25 +1,36 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LastCopy — Local duplicate file finder for Mac and Windows</title>
-<meta name="description" content="Find exact duplicates across folders. Protect your archive and review every path before moving copies to Trash.">
-<meta property="og:title" content="LastCopy — Local duplicate file finder for Mac and Windows">
-<meta property="og:description" content="Find exact duplicates across folders. Protect your archive and review every path before moving copies to Trash.">
+<title>LastCopy — Free duplicate file finder for Windows and Mac</title>
+<meta name="description" content="Find duplicate files even when their names differ. Protect your archive and decide which copies to keep. Free, offline, no account required.">
+<link rel="canonical" href="https://cloudikapple-cpu.github.io/LastCopy/">
+<meta property="og:title" content="LastCopy — Free duplicate file finder for Windows and Mac">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Find duplicate files even when their names differ. Protect your archive and decide which copies to keep. Free, offline, no account required.">
 <meta property="og:image" content="https://cloudikapple-cpu.github.io/LastCopy/assets/social.png">
-<meta property="og:url" content="https://cloudikapple-cpu.github.io/LastCopy/index.html">
+<meta property="og:url" content="https://cloudikapple-cpu.github.io/LastCopy/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://cloudikapple-cpu.github.io/LastCopy/">
 <link rel="alternate" hreflang="ru" href="https://cloudikapple-cpu.github.io/LastCopy/ru.html">
+<link rel="alternate" hreflang="x-default" href="https://cloudikapple-cpu.github.io/LastCopy/">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="page.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LastCopy", "operatingSystem": ["Windows 11 x64", "macOS 12.3+"], "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.0.0", "inLanguage": ["en", "ru"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://cloudikapple-cpu.github.io/LastCopy/", "image": "https://cloudikapple-cpu.github.io/LastCopy/assets/mark.svg", "downloadUrl": ["https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-Windows-x64-Setup.exe", "https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-macOS-Universal.zip"], "description": "Find duplicate files even when their names differ. Protect your archive and decide which copies to keep. Free, offline, no account required."}</script>
+</head>
+<body>
 <header><a class="brand" href="./index.html"><img width="34" height="34" src="assets/mark.svg" alt="">LastCopy</a>
-<nav><a href="ru.html">Русский</a><a href="https://github.com/cloudikapple-cpu/LastCopy">GitHub ↗</a></nav></header>
+<nav><a href="ru.html" lang="ru">Русский</a><a href="https://github.com/cloudikapple-cpu/LastCopy" class="star" aria-label="Star on GitHub"><span aria-hidden="true">☆</span> GitHub</a></nav></header>
 <main>
 <section class="hero">
-<div><small>Private beta · 0.8.0</small>
+<div>
 <h1>Which copy<br>should stay?</h1>
-<p>Find exact duplicates across folders. Protect your archive and review every path before moving copies to Trash.</p>
-<div class="actions"><a class="primary" href="#try">Try an example</a><a href="https://github.com/cloudikapple-cpu/LastCopy/issues/new/choose">Give feedback ↗</a></div>
+<p>Find duplicate files across folders, even if they have different names. Protect your archive and review every move to Trash.</p>
+<p class="free">Free on Windows and Mac, with no signup or paid features.</p>
+<div class="actions" id="download"><a class="primary" href="https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-Windows-x64-Setup.exe"><span aria-hidden="true">↓</span> Windows x64</a><a class="primary" href="https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-macOS-Universal.zip"><span aria-hidden="true">↓</span> macOS</a></div>
+<p class="build">Free beta 1.0.0 · Windows 11 x64 or macOS 12.3+ (Intel and Apple Silicon). <a href="#install">Installation and security warnings</a></p>
+<a class="try" href="#try">Try it here without downloading ↓</a>
 </div>
 <img class="hero-art" src="assets/folder.png" alt="">
 </section>
@@ -28,17 +39,25 @@
 <p>These files have identical contents. Choose the copy you want to keep. This example only uses fictional paths.</p>
 <fieldset>
 <legend>Keep one copy</legend>
-<label><input type="radio" name="keep" checked><span><strong>Alps.mp4</strong><span>Family archive · 2.4 GB</span></span><b class="yes">Keep</b><b class="no">To Trash</b></label><label><input type="radio" name="keep" ><span><strong>IMG_3412.mp4</strong><span>Downloads · 2.4 GB</span></span><b class="yes">Keep</b><b class="no">To Trash</b></label></fieldset>
+<label><input type="radio" name="keep" checked><span><strong>Alps.mp4</strong><span>Family archive · 2.4 GiB</span></span><b class="yes">Keep</b><b class="no">To Trash</b></label><label><input type="radio" name="keep" ><span><strong>IMG_3412.mp4</strong><span>Downloads · 2.4 GiB</span></span><b class="yes">Keep</b><b class="no">To Trash</b></label></fieldset>
 <p class="hint">LastCopy runs locally. No account or file upload is required.</p>
 </section>
-<section class="steps"><h2>Before you clear space</h2>
-<div><strong>Protect a folder</strong><p>Include it in the scan while keeping its files off the removal list.</p></div>
-<div><strong>Check the list</strong><p>Compare files side by side, filter by type and size, and review the paths that will stay.</p></div>
-<div><strong>Undo a move</strong><p>Restore a file or a batch while the items are still in Trash and their previous paths are free.</p></div>
+<section class="steps"><h2>Keep the archive intact</h2>
+<p>These two videos are byte-for-byte identical. The protected folder keeps the first file out of the removal list.</p>
+<img class="shot" loading="lazy" src="assets/review-en.png" width="1100" height="800" alt="Example with a protected video and a duplicate selected in Downloads">
+<div><strong>Compare locally</strong><p>Choose several folders or one reference file. LastCopy checks the bytes again before moving a copy.</p></div>
+<div><strong>Review similar photos</strong><p>See resized and recompressed images side by side. Similarity alone never selects a file for removal.</p></div>
+<div><strong>Undo a move</strong><p>Restore files while they remain in the system Trash and their original paths are free.</p></div>
 </section>
-<section class="availability"><h2>Release status</h2>
-<p>Tested on Apple Silicon. Windows x64 testing is pending. The app interface is in Russian. No public installer is available yet.</p>
-<a href="https://github.com/cloudikapple-cpu/LastCopy/releases">Follow releases ↗</a>
+<section class="availability" id="install"><h2>Install LastCopy</h2>
+<p>You can use every feature for free with no time limit. Choose English or Russian on first launch.</p>
+<p><strong>Windows 11 x64.</strong> Download the <a href="https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-Windows-x64-Setup.exe">Windows installer</a> and run it. The app uses Microsoft Edge WebView2. Windows may show an unknown publisher warning because the installer has no publisher certificate.</p>
+<p><strong>macOS 12.3+.</strong> Unzip the <a href="https://github.com/cloudikapple-cpu/LastCopy/releases/download/v1.0.0/LastCopy-1.0.0-macOS-Universal.zip">universal Mac download</a> and move LastCopy to Applications. This build has no Developer ID signature or Apple notarization. macOS may block the first launch. <a href="https://support.apple.com/en-us/102445">Apple’s safety guide ↗</a></p>
+<p>Check the file name and SHA-256 on the <a href="https://github.com/cloudikapple-cpu/LastCopy/releases/tag/v1.0.0">release page</a>. Start with a test folder and keep a backup.</p>
+</section>
+<section class="support"><h2>Was LastCopy useful?</h2>
+<p>A star on GitHub helps others find it. For feedback, use made-up paths and filenames.</p>
+<div class="actions"><a class="primary" href="https://github.com/cloudikapple-cpu/LastCopy">☆ Star on GitHub</a><a href="https://github.com/cloudikapple-cpu/LastCopy/issues/new/choose">Give feedback ↗</a></div>
 </section></main>
-<footer>LastCopy 0.8.0<a href="https://github.com/cloudikapple-cpu/LastCopy/blob/main/BENCHMARKS.md">Performance tests ↗</a></footer>
-</html>
+<footer>LastCopy 1.0.0<a href="https://github.com/cloudikapple-cpu/LastCopy/blob/main/BENCHMARKS.md">Performance tests ↗</a></footer>
+</body></html>

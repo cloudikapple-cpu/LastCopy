@@ -15,7 +15,7 @@ a:hover{text-decoration:underline}
 .hero-art{width:44%;height:auto;max-width:500px}
 h1,h2,p{margin:0}
 small{font-size:16px;color:var(--sub)}
-h1{font-size:clamp(50px,6.9vw,88px);line-height:1.04;letter-spacing:-.047em;margin:19px 0 24px}
+h1{font-size:clamp(50px,6.9vw,88px);line-height:1.04;letter-spacing:-.038em;margin:19px 0 24px}
 h2{font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-.035em;margin-bottom:16px}
 p{font-size:clamp(18px,1.8vw,22px);max-width:48ch;color:var(--sub);letter-spacing:-.012em}
 .actions{margin-top:32px;flex-wrap:wrap;row-gap:14px}
@@ -47,3 +47,25 @@ header{height:66px}.brand{font-size:19px;gap:6px}.brand img{width:28px;height:28
 .steps div{display:block}.steps strong{display:block;width:auto;margin-bottom:6px}
 label{gap:8px;padding:14px 10px;font-size:14px}label b,label span span{font-size:12px}input{width:16px;height:16px}
 }
+
+.hero{padding-block:46px;min-height:0}
+.hero>div{flex:1;min-width:0}
+.hero-art{width:42%;max-width:460px}
+.hero h1{font-size:clamp(48px,6.35vw,80px);margin-top:0;text-wrap:balance}
+.hero p{font-size:clamp(17px,1.53vw,20px)}
+.hero .free{margin-top:18px;color:var(--fg);font-weight:550;font-size:16px}
+.actions{gap:14px;margin-top:18px}
+.primary{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.primary span,.star span{font-size:21px;line-height:1}
+.hero .build{font-size:14px;margin-top:12px;max-width:54ch}
+.build a,.availability a{text-decoration:underline;text-underline-offset:3px}
+.try{display:inline-block;margin-top:18px;font-size:16px}
+.star{display:flex;align-items:center;gap:6px}
+.shot{display:block;width:100%;height:auto;margin:32px 0 14px;border:1px solid var(--line);border-radius:16px}
+.availability p,.steps>p,.support p{max-width:69ch;font-size:18px}
+.availability strong{color:var(--fg)}
+.support{border-top:1px solid var(--line);padding:56px 0}
+.support .actions{gap:22px}
+@media(max-width:950px){.hero .primary{padding:10px 15px}.hero .actions{gap:10px}}
+@media(max-width:750px){.hero-art{width:45%;max-width:210px}.hero{padding-block:18px 36px;gap:6px}.hero h1{font-size:clamp(40px,11vw,56px)}.hero .actions{gap:8px}.hero .primary{font-size:15px;padding:11px 14px}.hero .free{font-size:15px}.steps>p,.availability p,.support p{font-size:16px}.actions{gap:16px}.shot{border-radius:10px}.hero>div{width:100%}}
+@media(max-width:360px){.hero .primary{font-size:14px;padding:10px 11px}.primary span{font-size:16px}nav{gap:9px}.brand{font-size:17px}.brand img{width:24px;height:24px}label{flex-wrap:wrap}label span span{overflow-wrap:anywhere}label b{margin-left:auto}}

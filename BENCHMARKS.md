@@ -1,19 +1,20 @@
-# Repeated scans in LastCopy 0.8
+# LastCopy 1.0.0 performance
 
-On a synthetic archive of **100,000 small files**, LastCopy found all 50,000 duplicate pairs. A repeat scan read half as many bytes of file content as the first pass.
+**100,000 files, 50,000 pairs, 2.57 seconds** on a repeat scan. LastCopy 1.0 used 14.8% less elapsed time than 0.9 in this test. Czkawka used less CPU time, and was slightly faster when both scanners ran without their own caches.
 
-| Test | 0.7 | 0.8 building the index | 0.8 reusing the index |
-|---|---:|---:|---:|
-| 100,000 files of 4 KiB | 6.22 s | 4.99 s | 3.77 s |
-| Peak memory, small-file test | 69 MiB | 92 MiB | 101 MiB |
-| File content read, small-file test | 781 MiB | 781 MiB | 391 MiB |
-| Eight 128 MiB MP4 files | 165 ms | 165 ms | 25 ms |
+| Scanner | 100,000 files | CPU time | Peak RSS | 1 GiB of video |
+| --- | ---: | ---: | ---: | ---: |
+| LastCopy 0.9, no cache | 4.13 s | 7.79 s | 61.7 MiB | 164.7 ms |
+| LastCopy 1.0, no cache | 3.67 s | 6.87 s | 67.8 MiB | 164.5 ms |
+| Czkawka 12.0.2, no cache | 3.64 s | 3.52 s | 173.8 MiB | 573.7 ms |
+| LastCopy 0.9, warm index | 3.01 s | 5.51 s | 101.5 MiB | 26.3 ms |
+| LastCopy 1.0, warm index | 2.57 s | 4.62 s | 98.4 MiB | 26.5 ms |
+| Czkawka 12.0.2, cache enabled | 3.54 s | 3.44 s | 188.5 MiB | 156.0 ms |
 
-## How to read these numbers
+Medians of three runs on an Apple M5 Mac, local APFS, warm OS cache. CPU and memory refer to the small-file test. LastCopy used balanced mode and a serialized index. Czkawka CLI used HASH with BLAKE3, minimum one byte, deletion off. Its cache may skip small files. These measurements exclude the desktop interface and LastCopy’s disk sync. Results vary by drive and file mix.
 
-- Median of three runs of the comparison engine on an Apple M5 Mac and local APFS storage. The operating system cache was warm. The index was serialized between processes. Disk sync and application rendering are outside these timings.
-- The MP4 fixtures used identical edges and controlled padding to create two matching pairs. The test compares file bytes, without decoding frames or finding visually similar videos.
-- The warm small-file runs ranged from 3.55 to 5.93 seconds. The index trades memory for less repeated reading. Files that can be compared directly in pairs may see little change.
-- LastCopy still compares bytes before confirming duplicates. Your storage, file mix and system load affect the result.
+- Small files were 4 KiB each. With its index, LastCopy read 391 MiB of file content instead of 781 MiB. It still compared matching files byte by byte.
+- Eight 128 MiB MP4 files had common edges and two matching pairs. This measures exact file comparison without video decoding.
+- For a separate photo test, 60 generated PNG patterns and 40 smaller versions yielded all 40 expected pairs in both apps. The synthetic patterns cannot predict accuracy on personal photos.
 
-[Back to LastCopy](README.md)
+[Raw timing data](benchmarks.csv) · [English](README.md) · [Русский](README.ru.md)
